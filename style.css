@@ -166,7 +166,6 @@ section {
     gap: 1.2rem;
     text-transform: uppercase;
     filter: drop-shadow(0 0 12px #2dfcff) drop-shadow(0 0 24px #7e13e8);
-    /* Extra glowing */
     background: rgba(14, 34, 56, 0.16);
     border-radius: 1rem;
     padding: 0.5rem 2.5rem;
@@ -208,7 +207,6 @@ section {
     border-bottom: none;
 }
 
-/* Untuk text penting/error (seperti info merah pada gambar) */
 .neon-card .important,
 .neon-list .important {
     color: #ff206e;
@@ -216,7 +214,6 @@ section {
     font-weight: 600;
 }
 
-/* Untuk text skill ala [Skill: ...] */
 .skill-text {
     color: #ff206e;
     font-weight: 600;
@@ -224,7 +221,6 @@ section {
     text-shadow: 0 0 12px #ff206e;
 }
 
-/* Untuk text bold penting */
 .neon-card strong {
     color: #2dfcff;
     font-weight: 700;
@@ -397,17 +393,7 @@ span {
     text-shadow: 0 0 16px #7e13e8;
 }
 
-/* Responsive */
-@media (max-width: 1200px) {
-    section {
-        padding: 8rem 2% 5rem;
-        gap: 3rem;
-    }
-    .neon-card {
-        padding: 2rem 2rem;
-    }
-}
-
+/* Responsive Tweaks for Mobile Devices */
 @media (max-width: 900px) {
     section {
         flex-direction: column;
@@ -418,7 +404,7 @@ span {
     .neon-img img,
     .section-illustration img {
         width: 50vw;
-        max-width: 260px;
+        max-width: 200px;
     }
     .neon-card {
         width: 100%;
@@ -428,21 +414,39 @@ span {
 
 @media (max-width: 600px) {
     .home-content h1,
-    .neon-title {
-        font-size: 2.5rem;
+    .neon-title,
+    .neon-title.notification {
+        font-size: 2rem !important;
+        padding: 0.5rem 1rem !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        margin-bottom: 1.2rem !important;
+        letter-spacing: 0.12em !important;
     }
     .home-content h3,
-    .typing-text,
-    .neon-title {
-        font-size: 2rem;
+    .typing-text {
+        font-size: 1.1rem !important;
+        margin-bottom: 1rem !important;
     }
     .neon-card {
-        padding: 1rem 1rem;
+        padding: 0.7rem 0.7rem !important;
     }
     .neon-img img,
     .section-illustration img {
-        width: 70vw;
-        max-width: 160px;
+        width: 80vw !important;
+        max-width: 120px !important;
+    }
+    .neon-list,
+    .neon-card p {
+        font-size: 1.1rem !important;
+    }
+    .btn, .neon-play-btn {
+        font-size: 1.1rem !important;
+        padding: 0.7rem 1.3rem !important;
+    }
+    nav a {
+        font-size: 1rem !important;
+        margin-left: 0.7rem !important;
     }
 }
 

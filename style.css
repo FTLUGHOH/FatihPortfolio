@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #150027 40%, #210044 100%);
+    color: #e9e3fc;
+    background-attachment: fixed;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 8%;
+    background: rgba(22, 0, 45, 0.97);
+    box-shadow: 0 0 48px #7e13e8, 0 0 96px #2a0080;
+    border-bottom: 2px solid #7e13e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 3rem;
+    color: #d9fcff;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s;
+    text-shadow: 0 0 32px #2dfcff, 0 0 48px #7e13e8;
+    letter-spacing: 2px;
+}
+
+.logo:hover {
+    transform: scale(1.08);
+    color: #7e13e8;
+    text-shadow: 0 0 48px #2dfcff, 0 0 96px #7e13e8;
+}
+
+nav a {
+    font-size: 1.8rem;
+    color: #d9fcff;
+    margin-left: 3rem;
+    font-weight: 500;
+    transition: 0.3s;
+    border-bottom: 3px solid transparent;
+    text-shadow: 0 0 20px #7e13e8;
+    letter-spacing: 1.5px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #2dfcff;
+    border-bottom: 3px solid #2dfcff;
+    text-shadow: 0 0 22px #2dfcff;
+}
+
+section {
+    min-height: 100vh;
+    padding: 8rem 8% 5rem;
+    display: flex;
+    align-items: center;
+    gap: 6rem;
+    position: relative;
+    justify-content: center;
+}
+
+/* Fade in animation for sections (bolak-balik) */
+.fade-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.8s cubic-bezier(.77,0,.18,1), transform 1.8s cubic-bezier(.77,0,.18,1);
+    will-change: opacity, transform;
+}
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Neon Section General */
+.neon-section {
+    background: linear-gradient(120deg, #150027 78%, #210044 100%);
+    box-shadow: 0 0 56px #7e13e8 inset, 0 0 180px 12px #7e13e8;
+    border-radius: 2rem;
+    border: 2px solid #7e13e8;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6rem;
+    backdrop-filter: blur(4px);
+    position: relative;
+    box-shadow: 
+        0 0 56px #7e13e8 inset, 
+        0 0 180px 12px #7e13e8,
+        0 0 0 2px #2a0080 inset;
+}
+
+.neon-img {
+    flex: 1 1 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.neon-img img {
+    width: 32vw;
+    max-width: 320px;
+    border-radius: 2rem;
+    box-shadow: 0 0 72px 16px #2dfcff, 0 0 140px 32px #7e13e8;
+    background: #180037;
+    object-fit: cover;
+    transition: 0.2s linear;
+}
+
+.neon-img img:hover {
+    box-shadow: 0 0 140px 32px #2dfcff, 0 0 200px 48px #7e13e8;
+}
+
+.neon-card {
+    flex: 2 1 400px;
+    background: rgba(17, 7, 32, 0.98);
+    border-radius: 2rem;
+    box-shadow: 0 0 52px #7e13e8, 0 0 96px #2dfcff inset, 0 0 0 2px #7e13e8;
+    padding: 3rem 4rem;
+    margin: 2rem 0;
+    position: relative;
+    z-index: 1;
+    border: 2px solid #7e13e8;
+    backdrop-filter: blur(6px);
+}
+
+.neon-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #2dfcff;
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 60px #2dfcff,
+        0 0 36px #7e13e8,
+        0 0 24px #2dfcff,
+        0 0 12px #fff;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-transform: uppercase;
+    filter: drop-shadow(0 0 12px #2dfcff) drop-shadow(0 0 24px #7e13e8);
+    /* Extra glowing */
+    background: rgba(14, 34, 56, 0.16);
+    border-radius: 1rem;
+    padding: 0.5rem 2.5rem;
+}
+
+.neon-title.notification {
+    background: rgba(14, 34, 56, 0.38);
+    color: #2dfcff;
+    border: 1.5px solid #2dfcff;
+    box-shadow: 0 0 48px #2dfcff, 0 0 28px #fff, 0 0 24px #7e13e8;
+    padding: 0.9rem 2.7rem;
+    border-radius: 1.4rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 3.3rem;
+    font-weight: 800;
+    text-shadow: 0 0 72px #2dfcff, 0 0 32px #fff, 0 0 14px #7e13e8;
+    display: inline-block;
+    filter: drop-shadow(0 0 24px #2dfcff) drop-shadow(0 0 28px #7e13e8);
+}
+
+.neon-list {
+    list-style: none;
+    font-size: 1.6rem;
+    color: #d9fcff;
+    margin-top: 1.2rem;
+    padding-left: 0;
+}
+
+.neon-list li {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #7e13e8;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 0 18px #2dfcff;
+}
+
+.neon-list li:last-child {
+    border-bottom: none;
+}
+
+/* Untuk text penting/error (seperti info merah pada gambar) */
+.neon-card .important,
+.neon-list .important {
+    color: #ff206e;
+    text-shadow: 0 0 14px #ff206e, 0 0 2px #fff;
+    font-weight: 600;
+}
+
+/* Untuk text skill ala [Skill: ...] */
+.skill-text {
+    color: #ff206e;
+    font-weight: 600;
+    font-style: italic;
+    text-shadow: 0 0 12px #ff206e;
+}
+
+/* Untuk text bold penting */
+.neon-card strong {
+    color: #2dfcff;
+    font-weight: 700;
+    text-shadow: 0 0 18px #7e13e8;
+}
+
+.section-illustration img {
+    width: 22vw;
+    max-width: 180px;
+    min-width: 100px;
+    border-radius: 2rem;
+    box-shadow: 0 0 56px 12px #2dfcff, 0 0 110px 24px #7e13e8;
+    background: #180037;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+}
+
+/* SVG NEON ANIMATION ala Solo Leveling */
+.neon-anim svg .neon-glow,
+.gui-neon-glow {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    animation: neonDash 2s linear forwards;
+    filter: drop-shadow(0 0 92px #2dfcff) drop-shadow(0 0 128px #7e13e8) !important;
+}
+@keyframes neonDash {
+    0% {
+        stroke-dashoffset: 800;
+        filter: drop-shadow(0 0 44px #7e13e8) drop-shadow(0 0 48px #2dfcff);
+    }
+    90% {
+        stroke-dashoffset: 0;
+        filter: drop-shadow(0 0 128px #7e13e8) drop-shadow(0 0 92px #2dfcff);
+    }
+    100% {
+        stroke-dashoffset: 0;
+        filter: drop-shadow(0 0 64px #7e13e8) drop-shadow(0 0 48px #2dfcff);
+    }
+}
+.neon-anim svg .neon-fill,
+.gui-neon-fill {
+    animation: neonPulse 1.8s infinite alternate;
+    filter: drop-shadow(0 0 38px #2dfcff) drop-shadow(0 0 24px #7e13e8);
+}
+@keyframes neonPulse {
+    0% { filter: drop-shadow(0 0 22px #2dfcff); }
+    100% { filter: drop-shadow(0 0 64px #7e13e8); }
+}
+
+/* Neon Play Button */
+.neon-play-btn {
+    background: linear-gradient(90deg, #210044 0%, #7e13e8 60%, #2dfcff 100%);
+    color: #d9fcff;
+    border: 2px solid #2dfcff;
+    box-shadow: 0 0 48px #2dfcff, 0 0 96px #7e13e8;
+    border-radius: 2.5rem;
+    padding: 1.3rem 3.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 32px #2dfcff;
+    letter-spacing: 1px;
+    transition: 0.2s;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+}
+.neon-play-btn:hover {
+    background: linear-gradient(90deg, #2dfcff 0%, #7e13e8 100%);
+    box-shadow: 0 0 96px #2dfcff, 0 0 128px #7e13e8;
+    color: #fff;
+    border-color: #7e13e8;
+}
+.neon-play-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(90deg, #210044 0%, #7e13e8 60%, #2dfcff 100%);
+    border-radius: 4rem;
+    font-size: 2rem;
+    color: #d9fcff;
+    letter-spacing: 0.3rem;
+    font-weight: 600;
+    border: 2px solid #2dfcff;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: 0 0 24px #2dfcff;
+    text-shadow: 0 0 12px #2dfcff;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #2dfcff 0%, #7e13e8 100%);
+    color: #fff;
+    box-shadow: 0 0 48px #2dfcff;
+    border-color: #7e13e8;
+}
+
+span {
+    color: #2dfcff;
+    text-shadow: 0 0 18px #7e13e8;
+}
+
+.home-content h1 {
+    font-size: 5.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #d9fcff;
+    text-shadow: 0 0 36px #2dfcff, 0 0 24px #7e13e8;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 18px #2dfcff);
+}
+
+.home-content h3,
+.typing-text {
+    font-size: 3.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 700;
+    color: #2dfcff;
+    text-shadow: 0 0 32px #2dfcff, 0 0 20px #7e13e8;
+    filter: drop-shadow(0 0 10px #2dfcff);
+}
+
+.home-content p,
+.neon-card p {
+    font-size: 1.7rem;
+    color: #d5caff;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    text-shadow: 0 0 10px #7e13e8;
+}
+
+.social-icons {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+.social-icons a {
+    width: 5rem;
+    height: 5rem;
+    font-size: 2.8rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #2dfcff;
+    border: 0.2rem solid #7e13e8;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 18px #2dfcff, 0 0 32px #7e13e8;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: linear-gradient(90deg, #7e13e8 0%, #2dfcff 100%);
+    color: #fff;
+    box-shadow: 0 0 48px #2dfcff;
+    border-color: #2dfcff;
+}
+
+.typing-text span {
+    position: relative;
+    color: #2dfcff;
+    text-shadow: 0 0 16px #7e13e8;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    section {
+        padding: 8rem 2% 5rem;
+        gap: 3rem;
+    }
+    .neon-card {
+        padding: 2rem 2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+        padding: 12rem 2% 5rem;
+    }
+    .neon-img img,
+    .section-illustration img {
+        width: 50vw;
+        max-width: 260px;
+    }
+    .neon-card {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-content h1,
+    .neon-title {
+        font-size: 2.5rem;
+    }
+    .home-content h3,
+    .typing-text,
+    .neon-title {
+        font-size: 2rem;
+    }
+    .neon-card {
+        padding: 1rem 1rem;
+    }
+    .neon-img img,
+    .section-illustration img {
+        width: 70vw;
+        max-width: 160px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    background: #210033;
+}
+::-webkit-scrollbar-thumb {
+    background: #7e13e8;
+    border-radius: 8px;
+}
